@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Puertas Automatizadas con Sensor de Movimiento</title>
+  <meta name="description" content="Proyecto: Puertas automatizadas que se activan con sensor de movimiento. Demo, características y contacto." />
+  <style>
+    :root{
+      --brand:#017a5a;
+      --accent:#ffd166;
+      --bg:#f5f7f9;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.5}
+    header{background:linear-gradient(90deg,var(--brand),#025e46);color:white;padding:36px 20px}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    header h1{margin:0;font-size:1.6rem}
+    header p{margin:6px 0 0;color:rgba(255,255,255,0.9)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;margin-top:22px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(8,15,20,0.06);padding:18px}
+
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#042; font-weight:600;text-decoration:none}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(2,42,33,0.04)}
+    .feature h3{margin:0 0 8px}
+    .muted{color:var(--muted)}
+
+    /* Demo door styles */
+    .demo-wrap{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .door-stage{width:360px;height:220px;background:linear-gradient(180deg,#e6eef1,#dbeef0);border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .door{position:absolute;left:50%;transform:translateX(-50%);width:260px;height:200px;border-radius:6px;background:linear-gradient(180deg,#3b3b3b,#222);display:flex}
+    .door .leaf{width:50%;height:100%;background:linear-gradient(180deg,#2f2f2f,#151515);transition:transform 700ms cubic-bezier(.2,.9,.3,1)}
+    .door.open .leaf.left{transform:translateX(-110%)}
+    .door.open .leaf.right{transform:translateX(110%)}
+    .sensor{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff;padding:6px 10px;border-radius:999px;font-weight:600}
+
+    .controls{display:flex;gap:8px;align-items:center}
+    .small{font-size:0.9rem}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+    footer{margin-top:28px;padding:20px 0;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .door-stage{width:100%;height:200px}
+    }
+    @media (max-width:520px){
+      .features{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      header h1{font-size:1.2rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container top">
+      <div>
+        <h1>Puertas Automatizadas • Sensor de Movimiento</h1>
+        <p class="small">Proyecto SENA — Diseño, funcionamiento y demo interactiva</p>
+      </div>
+      <div>
+        <span class="small">Equipo: Aprendices SENA</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="card">
+          <h2>¿Qué son?</h2>
+          <p class="muted">Puertas motorizedas que detectan la presencia con sensores de movimiento (PIR, ultrasonido o radar) y abren/cerran automáticamente para facilitar el acceso y mejorar la seguridad.</p>
+
+          <div class="features">
+            <div class="feature">
+              <h3>Detección Inteligente</h3>
+              <p class="muted">Configura sensibilidad y rango para evitar aperturas innecesarias.</p>
+            </div>
+            <div class="feature">
+              <h3>Seguridad</h3>
+              <p class="muted">Frenado suave y sensores antiatrapamiento para proteger a usuarios.</p>
+            </div>
+            <div class="feature">
+              <h3>Ahorro Energético</h3>
+              <p class="muted">Se integran con sistemas de control para reducir consumo cuando no hay actividad.</p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:16px;">Materiales & Componentes</h3>
+          <ul class="muted">
+            <li>Motor DC / Motor paso a paso</li>
+            <li>Controlador (ESP32 / Arduino)</li>
+            <li>Sensor PIR / Radar / Ultrasonido</li>
+            <li>Fuentes de alimentación y mecanismos guía</li>
+          </ul>
+
+          <p style="margin-top:12px;"><a class="btn" href="#demo">Ver demo</a></p>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 class="small">Demo interactiva</h3>
+        <div class="demo-wrap">
+          <div class="door-stage" aria-hidden="true">
+            <div class="sensor">Sensor: <span id="sensorState">Inactivo</span></div>
+            <div id="door" class="door" role="img" aria-label="Puerta automatizada">
+              <div class="leaf left"></div>
+              <div class="leaf right"></div>
+            </div>
+          </div>
+
+          <div class="controls small">
+            <button id="simMotion" class="btn">Simular movimiento</button>
+            <button id="autoToggle" class="btn" style="background:var(--brand);color:white">Auto ON</button>
+            <div class="muted small" style="margin-left:8px">También puedes pasar el cursor sobre la demo para activar (móvil: tocar)</div>
+          </div>
+
+          <div style="width:100%;margin-top:8px;text-align:center;">
+            <label class="small muted">Sensibilidad</label>
+            <input id="sensitivity" type="range" min="300" max="2500" step="100" value="1200" style="width:100%" />
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section style="margin-top:18px;display:flex;gap:16px;flex-wrap:wrap;">
+      <div class="card" style="flex:1;min-width:280px;">
+        <h3>Cómo funciona (resumen técnico)</h3>
+        <p class="muted">Un sensor detecta cambios en el entorno. El microcontrolador evalúa la señal y, si corresponde, activa el motor para abrir la puerta. Luego, tras un tiempo o cuando no hay detección, la cierra.</p>
+
+        <h4>Flujo básico</h4>
+        <ol class="muted">
+          <li>Sensor detecta movimiento</li>
+          <li>Microcontrolador valida y activa motor</li>
+          <li>Puerta abre, se mantiene abierta X segundos</li>
+          <li>Si no hay movimiento, la puerta cierra</li>
+        </ol>
+      </div>
+
+      <div class="card" style="flex:1;min-width:280px;">
+        <h3>Galería</h3>
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1558981285-1b4e1f03b8b1?auto=format&fit=crop&w=800&q=60" alt="Puerta automática 1">
+          <img src="https://images.unsplash.com/photo-1503596476-1c12a2a3a2a6?auto=format&fit=crop&w=800&q=60" alt="Puerta automática 2">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=60" alt="Mecanismo">
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:18px;">
+      <div class="card">
+        <h3>Contacto</h3>
+        <p class="muted">¿Quieres presentar este proyecto en la feria o necesitas la documentación técnica? Contáctanos:</p>
+        <form id="contactForm" class="small" onsubmit="event.preventDefault();alert('Formulario enviado (demo)');">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input required placeholder="Tu nombre" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef1">
+            <input required placeholder="Correo" type="email" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6eef1">
+          </div>
+          <div style="margin-top:8px">
+            <textarea required placeholder="Mensaje" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef1;height:80px"></textarea>
+          </div>
+          <div style="margin-top:8px;text-align:right">
+            <button type="submit" class="btn">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© Proyecto Puertas Automatizadas • Equipo SENA — 2025</div>
+    </footer>
+  </main>
+
+  <script>
+    // Demo: simulador de sensor y puerta
+    const door = document.getElementById('door');
+    const sensorState = document.getElementById('sensorState');
+    const simMotion = document.getElementById('simMotion');
+    const autoToggle = document.getElementById('autoToggle');
+    const sensitivity = document.getElementById('sensitivity');
+
+    let autoMode = true;
+    let openTimer = null;
+
+    function setSensorActive(active){
+      sensorState.textContent = active ? 'Detectado' : 'Inactivo';
+      sensorState.style.color = active ? 'green' : '#444';
+      if(active) openDoor();
+      else closeDoorAfterDelay();
+    }
+
+    function openDoor(){
+      door.classList.add('open');
+      // limpia temporizador de cierre
+      if(openTimer) { clearTimeout(openTimer); openTimer = null }
+    }
+
+    function closeDoorAfterDelay(){
+      // tiempo de retardo basado en sensibilidad (a mayor sensibilidad -> permanece más tiempo abierto)
+      const delay = Math.max(800, 3000 - (sensitivity.value / 1));
+      if(openTimer) clearTimeout(openTimer);
+      openTimer = setTimeout(()=>{ door.classList.remove('open'); openTimer = null }, delay);
+    }
+
+    // Simular movimiento con botón
+    simMotion.addEventListener('click', ()=>{
+      setSensorActive(true);
+      setTimeout(()=> setSensorActive(false), 1200);
+    });
+
+    // Alternar modo automático
+    autoToggle.addEventListener('click', ()=>{
+      autoMode = !autoMode;
+      autoToggle.textContent = autoMode ? 'Auto ON' : 'Auto OFF';
+      autoToggle.style.background = autoMode ? 'var(--brand)' : 'var(--muted)';
+    });
+
+    // Activar la detección al hover / touch si el modo automático está ON
+    const stage = document.querySelector('.door-stage');
+    let hoverActive = false;
+
+    function tryActivateByPointer(){
+      if(!autoMode) return;
+      setSensorActive(true);
+    }
+    function tryDeactivateByPointer(){
+      if(!autoMode) return;
+      setSensorActive(false);
+    }
+
+    stage.addEventListener('mouseenter', ()=>{ hoverActive=true; tryActivateByPointer() });
+    stage.addEventListener('mouseleave', ()=>{ hoverActive=false; tryDeactivateByPointer() });
+    stage.addEventListener('touchstart', ()=>{ hoverActive=true; tryActivateByPointer() });
+    stage.addEventListener('touchend', ()=>{ hoverActive=false; tryDeactivateByPointer() });
+
+    // Accessibility: activar con teclado (A abre, C cierra)
+    window.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase() === 'a') setSensorActive(true);
+      if(e.key.toLowerCase() === 'c') setSensorActive(false);
+    });
+
+    // Inicia en estado cerrado
+    setSensorActive(false);
+  </script>
+</body>
+</html>
